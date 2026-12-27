@@ -97,3 +97,10 @@ static int spi_kscan_init(const struct device *dev) {
     return 0;
 }
 
+static const struct kscan_driver_api api = {
+    .config = spi_kscan_config,
+    .enable_callback = spi_kscan_enable,
+    .disable_callback = spi_kscan_disable,
+};
+
+DEVICE_DT_INST_DEFINE(0, spi_kscan_init, NULL, NULL, NULL, POST_KERNEL, CONFIG_KERNEL_INIT_PRIORITY_DEFAULT, &api);
