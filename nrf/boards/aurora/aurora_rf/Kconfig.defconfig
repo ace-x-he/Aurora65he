@@ -1,0 +1,6 @@
+if BOARD_AURORA_RF
+
+config ZMK_KEYBOARD_NAME
+    default "Aurora 65HE"
+
+endif
