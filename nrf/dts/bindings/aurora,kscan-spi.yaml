@@ -1,0 +1,8 @@
+description: Aurora KScan SPI driver as slave device
+compatible: "aurora,kscan-spi"
+include: [kscan.yaml, spi-device.yaml]
+
+properties:
+  ready-gpios:
+    type: phandle-array
+    required: true
