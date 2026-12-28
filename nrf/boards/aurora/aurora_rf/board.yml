@@ -1,0 +1,7 @@
+board:
+  name: aurora_rf
+  vendor: aurora
+  socs:
+    - name: nrf52840
+      variants:
+        - name: zmk

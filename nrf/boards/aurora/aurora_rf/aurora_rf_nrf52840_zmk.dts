@@ -4,7 +4,7 @@
 #include <zephyr/dt-bindings/gpio/gpio.h>
 
 / {
-    model = "Aurora 65HE wireless"
+    model = "Aurora 65HE wireless";
     compatible = "aurora,aurora-rf";
 
     chosen {
