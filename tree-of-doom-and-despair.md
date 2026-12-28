@@ -1,3 +1,4 @@
+```
 your-repo/
 ├── .github/workflows/
 │   ├── zmk_nrf52840.yml
@@ -41,3 +42,5 @@ your-repo/
             ├── aurora_rf_nrf52840_defconfig
             ├── aurora_rf_nrf52840_zmk.dts
             └── aurora_rf_nrf52840_zmk_defconfig
+            
+```
