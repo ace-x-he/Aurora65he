@@ -113,4 +113,4 @@ static const struct kscan_driver_api api = {
     .disable_callback = spi_kscan_disable,
 };
 
-DEVICE_DT_INST_DEFINE(0, spi_kscan_init, NULL, NULL, NULL, POST_KERNEL, CONFIG_SPI_INIT_PRIORITY + 1, &api);
+DEVICE_DT_INST_DEFINE(0, spi_kscan_init, NULL, NULL, NULL, POST_KERNEL, 51, &api);
