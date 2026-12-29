@@ -11,7 +11,7 @@
         zephyr,sram = &sram0;
         zephyr,flash = &flash0;
         zephyr,code-partition = &code_partition;
-        zmk,kscan = &kscan0;
+        zmk,kscan = &kscan;
         zmk,matrix-transform = &transform0;
     };
 
@@ -28,12 +28,6 @@
             RC(0,51) RC(0,52) RC(0,53) RC(0,54) RC(0,55) RC(0,56) RC(0,57) RC(0,58) RC(0,59) RC(0,60)
             RC(0,61) RC(0,62) RC(0,63) RC(0,64) RC(0,65) RC(0,66) RC(0,67)
             >;
-    };
-
-    kscan0: kscan {
-        compatible = "aurora,kscan-spi";
-        spis = <&spi1>;
-        ready-gpios = <&gpio0 30 GPIO_ACTIVE_LOW>;
     };
 };
 
