@@ -25,7 +25,7 @@ static const struct spi_config cfg = {
 static kscan_callback_t callback;
 static bool enabled;
 static uint8_t state[MAP_LEN];
-static const struct gpio_dt_spec ready = GPIO_DT_SPEC_INST(0, ready_gpios);
+static const struct gpio_dt_spec ready = GPIO_DT_SPEC_INST_GET(0, ready_gpios);
 static struct k_poll_signal done;
 static uint8_t rx[PKT_LEN];
 static const struct device *self;
