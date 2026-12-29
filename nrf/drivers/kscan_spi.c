@@ -8,7 +8,9 @@
 #include <zephyr/kernel.h>
 #include <zephyr/drivers/gpio.h>
 #include <zephyr/drivers/kscan.h>
-#include <zephyr/spi.h>
+#include <zephyr/drivers/spi.h>
+#include <zephyr/sys/byteorder.h>
+#include <zephyr/sys/crc.h>
 
 #define NUM_KEYS 68
 #define MAP_LEN 9
@@ -22,7 +24,9 @@ static const struct spi_config cfg = {
 
 static kscan_callback_t callback;
 static bool enabled;
-static uint8_t map[MAP_LEN];
+static uint8_t state[MAP_LEN];
+static const struct gpio_dt_spec ready = GPIO_DT_SPEC_INST(0, ready_gpios);
+static struct k_poll_signal done;
 static uint8_t rx[PKT_LEN];
 static const struct device *self;
 
@@ -86,7 +90,7 @@ static int spi_kscan_disable(const struct device *dev) {
 }
 
 static int spi_kscan_init(const struct device *dev) {
-    if (!device_is_ready(bus)) || !gpio_is_ready_dt(&ready)) {
+    if (!device_is_ready(bus) || !gpio_is_ready_dt(&ready)) {
         return -ENODEV;
     }
     int ret = gpio_pin_configure_dt(&ready, GPIO_OUTPUT_INACTIVE);

@@ -6,7 +6,7 @@ CONFIG_USE_DT_CODE_PARTITION=y
 CONFIG_BUILD_OUTPUT_HEX=y
 
 # above is basics, the below in order is 
-# no crystal cuz internal rc osc is in spec of +500ppm for ble
+# crystal activated with the tolerance set for ble timings
 # no usb just ble
 # bluetooth pairings are saved
 # link to the h7

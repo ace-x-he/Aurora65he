@@ -5,3 +5,6 @@ config AURORA_KSCAN_SPI
     depends on KSCAN
     select SPI
     select SPI_SLAVE
+    select SPI_ASYNC
+    select POLL
+    select CRC
