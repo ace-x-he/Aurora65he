@@ -18,7 +18,7 @@
 
 static const struct device *const bus = DEVICE_DT_GET(DT_INST_BUS(0));
 static const struct spi_config cfg = {
-    .operations = SPI_OP_MODE_SLAVE | SPI_WORD_SET(8) | SPI_TRANSFER_MSB,
+    .operation = SPI_OP_MODE_SLAVE | SPI_WORD_SET(8) | SPI_TRANSFER_MSB,
     .slave = DT_INST_REG_ADDR(0)
 };
 
