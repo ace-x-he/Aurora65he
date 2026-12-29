@@ -54,7 +54,7 @@ static void rx_thread(void *a, void *b, void *c) {
     static const uint8_t released[MAP_LEN];
     const struct spi_buf buf = {.buf = rx, .len = PKT_LEN};
     const struct spi_buf_set set = {.buffers = &buf, .count = 1};
-    struct k_poll_event event = K_POLL_EVENT_INITIALIZER(K_POLL_TYPE_NONE, K_POLL_MODE_NOTIFY_ONLY, &done);
+    struct k_poll_event event = K_POLL_EVENT_INITIALIZER(K_POLL_TYPE_SIGNAL, K_POLL_MODE_NOTIFY_ONLY, &done);
 
     while (true) {
         unsigned int signaled;
