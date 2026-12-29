@@ -33,6 +33,12 @@ static const struct device *self;
 K_THREAD_STACK_DEFINE(stack, 1024);
 static struct k_thread thread;
 
+static bool valid(const uint8_t *packet) {
+    uint16_t expected = sys_get_le16(&packet[MAP_LEN]);
+    uint16_t actual = crc16_itu_t(0xffff, packet, MAP_LEN);
+    return expected == actual;
+}
+
 static void apply(const uint8_t *map) {
     for (int k = 0; k < NUM_KEYS; k++) {
         bool now = map[k / 8] & BIT(k % 8);
