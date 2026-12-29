@@ -4,5 +4,5 @@ jobs:
   build:
     uses: zmkfirmware/zmk/.github/workflows/build-user-config.yml@main
     with:
-      build_matrix_path: firmware/nrf/build.yaml
-      config_path: firmware/nrf/config
+      build_matrix_path: nrf/build.yaml
+      config_path: nrf/config

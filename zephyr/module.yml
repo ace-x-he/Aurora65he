@@ -1,6 +1,6 @@
 build:
-  cmake: firmware/nrf
-  kconfig: firmware/nrf/Kconfig
+  cmake: nrf
+  kconfig: nrf/Kconfig
   settings:
-    board_root: firmware/nrf
-    dts_root: firmware/nrf
+    board_root: nrf
+    dts_root: nrf
