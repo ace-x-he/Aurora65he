@@ -5,4 +5,5 @@ jobs:
     uses: zmkfirmware/zmk/.github/workflows/build-user-config.yml@main
     with:
       build_matrix_path: nrf/build.yaml
-      config_path: nrf/config
+      config_path: config
+      fallback_binary: hex
