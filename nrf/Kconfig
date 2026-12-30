@@ -1,7 +1,7 @@
 config AURORA_KSCAN_SPI
     bool "Key states from the H7 over SPI"
     default y
-    depends on DT_HS_AURORA_KSCAN_SPI_ENABLED
+    depends on DT_HAS_AURORA_KSCAN_SPI_ENABLED
     depends on KSCAN
     select SPI
     select SPI_SLAVE

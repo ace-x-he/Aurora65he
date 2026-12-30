@@ -18,20 +18,26 @@
 
 static const struct device *const bus = DEVICE_DT_GET(DT_INST_BUS(0));
 static const struct spi_config cfg = {
-    .operations = SPI_OP_MODE_SLAVE | SPI_WORD_SET(8) | SPI_TRANSFER_MSB,
+    .operation = SPI_OP_MODE_SLAVE | SPI_WORD_SET(8) | SPI_TRANSFER_MSB,
     .slave = DT_INST_REG_ADDR(0)
 };
 
 static kscan_callback_t callback;
 static bool enabled;
 static uint8_t state[MAP_LEN];
-static const struct gpio_dt_spec ready = GPIO_DT_SPEC_INST(0, ready_gpios);
+static const struct gpio_dt_spec ready = GPIO_DT_SPEC_INST_GET(0, ready_gpios);
 static struct k_poll_signal done;
 static uint8_t rx[PKT_LEN];
 static const struct device *self;
 
 K_THREAD_STACK_DEFINE(stack, 1024);
 static struct k_thread thread;
+
+static bool valid(const uint8_t *packet) {
+    uint16_t expected = sys_get_le16(&packet[MAP_LEN]);
+    uint16_t actual = crc16_itu_t(0xffff, packet, MAP_LEN);
+    return expected == actual;
+}
 
 static void apply(const uint8_t *map) {
     for (int k = 0; k < NUM_KEYS; k++) {
@@ -48,7 +54,7 @@ static void rx_thread(void *a, void *b, void *c) {
     static const uint8_t released[MAP_LEN];
     const struct spi_buf buf = {.buf = rx, .len = PKT_LEN};
     const struct spi_buf_set set = {.buffers = &buf, .count = 1};
-    struct k_poll_event event = K_POLL_EVENT_INITIALIZER(K_POLL_TYPE_NONE, K_POLL_MODE_NOTIFY_ONLY, &done);
+    struct k_poll_event event = K_POLL_EVENT_INITIALIZER(K_POLL_TYPE_SIGNAL, K_POLL_MODE_NOTIFY_ONLY, &done);
 
     while (true) {
         unsigned int signaled;
@@ -107,4 +113,4 @@ static const struct kscan_driver_api api = {
     .disable_callback = spi_kscan_disable,
 };
 
-DEVICE_DT_INST_DEFINE(0, spi_kscan_init, NULL, NULL, NULL, POST_KERNEL, CONFIG_KERNEL_INIT_PRIORITY_DEFAULT, &api);
+DEVICE_DT_INST_DEFINE(0, spi_kscan_init, NULL, NULL, NULL, POST_KERNEL, 51, &api);
