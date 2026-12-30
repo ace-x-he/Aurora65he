@@ -81,5 +81,10 @@
             label = "code";
             reg = <0x000f8000 0x00008000>;
         };
+
+        storage_partition: partition@f8000 {
+            label = "storage";
+            reg = <0x000f8000 0x00008000>;
+        };
     };
 };
